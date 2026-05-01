@@ -1,0 +1,11 @@
+{
+  "name": "spendflow",
+  "private": true,
+  "description": "Run API + Vite together so /api proxy does not ECONNREFUSED",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

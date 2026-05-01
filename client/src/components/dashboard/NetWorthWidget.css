@@ -1,0 +1,220 @@
+/* ═══════════════════════════════════════════════════════════
+   NetWorthWidget — Premium net worth card + AreaChart
+   ═══════════════════════════════════════════════════════════ */
+
+.nw-widget {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid #1f2127;
+  background: linear-gradient(145deg, #0f1115 0%, #12151d 100%);
+  overflow: hidden;
+}
+
+.nw-widget::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 40% at 30% 10%,
+    rgba(56, 189, 148, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Header section */
+.nw-header {
+  position: relative;
+  z-index: 1;
+  padding: 24px 28px 0;
+}
+
+.nw-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.nw-label-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bd94, #2dd4a8);
+  box-shadow: 0 0 8px rgba(56, 189, 148, 0.4);
+}
+
+.nw-label-text {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  color: #8e9199;
+  font-weight: 600;
+}
+
+.nw-subtitle {
+  font-size: 11px;
+  color: #4a5060;
+  margin-bottom: 12px;
+}
+
+.nw-value-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.nw-value {
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #f6f6f6;
+  font-variant-numeric: tabular-nums;
+}
+
+.nw-change {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.nw-change--up {
+  color: #38bd94;
+  background: rgba(56, 189, 148, 0.1);
+}
+
+.nw-change--down {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.nw-change--flat {
+  color: #8e9199;
+  background: rgba(142, 145, 153, 0.1);
+}
+
+.nw-account-count {
+  font-size: 11px;
+  color: #5a6070;
+  margin-top: 8px;
+  padding-bottom: 16px;
+}
+
+/* Chart section */
+.nw-chart-wrap {
+  position: relative;
+  z-index: 1;
+  padding: 0 12px 12px;
+  min-height: 220px;
+  height: min(42vh, 300px);
+}
+
+/* Empty state */
+.nw-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.nw-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(56, 189, 148, 0.12), rgba(56, 189, 148, 0.04));
+  border: 1px solid rgba(56, 189, 148, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.nw-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #d7dae0;
+}
+
+.nw-empty-desc {
+  font-size: 13px;
+  color: #6b7080;
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+.nw-empty-btn {
+  margin-top: 4px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 148, 0.3);
+  background: rgba(56, 189, 148, 0.08);
+  color: #38bd94;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nw-empty-btn:hover {
+  background: rgba(56, 189, 148, 0.15);
+  border-color: rgba(56, 189, 148, 0.5);
+  transform: translateY(-1px);
+}
+
+/* ─── Period selector ─── */
+.nw-period-bar {
+  display: flex;
+  border-radius: 8px;
+  border: 1px solid #2a2d33;
+  background: #12151b;
+  padding: 3px;
+  gap: 2px;
+}
+
+.nw-period-btn {
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #a9adb6;
+  background: transparent;
+}
+
+.nw-period-btn:hover {
+  color: #ececec;
+}
+
+.nw-period-btn--active {
+  background: linear-gradient(135deg, #38bd94, #2bc48d);
+  color: #0a0b0d;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+  .nw-header {
+    padding: 18px 18px 0;
+  }
+  .nw-value {
+    font-size: 32px;
+  }
+  .nw-chart-wrap {
+    min-height: 180px;
+    height: 200px;
+  }
+}
